@@ -30,9 +30,9 @@ def J(b,s):
    ex=False
    for d in ds:
     m=q+d
-    if not 0<b[m]<5 or b[m]%2==s%2:continue
+    if m < 0 or m > 99 or not 0<b[m]<5 or b[m]%2==s%2:continue
     t=q+2*d
-    if b[t]:continue
+    if t< 0 or t>99 or b[t]:continue
     pa.append(t);cp.append(m)
     vm,vq=b[m],b[q]
     b[q]=b[m]=0
@@ -52,7 +52,7 @@ def S(b,s):
   v=b[p]
   if not 0<v<5 or(v%2==0)!=(s==2):continue
   for d in((9,11,-9,-11) if v>2 else md):
-   if b[p+d]==0:o.append(([p,p+d],[]))
+   if 0<=p+d<=99 and b[p+d]==0:o.append(([p,p+d],[]))
  return o
 def A(b,mv):
  pa,cp=mv
@@ -71,7 +71,7 @@ def V(b):
   if not 0<v<5:continue
   pc+=1
   r=p//10-1
-  c=2 if 2<=p%10<=5 else 0
+  c=3 if p%10 in(3,4) else(2 if p%10 in(2,5) else 1)
   if v==1:mt+=100;ad+=4*r+(6 if r==0 else 0)+c
   elif v==2:mt-=100;ad-=4*(7-r)+(6 if r==7 else 0)+c
   elif v==3:mt+=145;ad+=2*(2*c+(3 if r in(3,4) else 0))
